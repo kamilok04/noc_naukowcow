@@ -1603,10 +1603,104 @@ Chess960 to na razie jedyny wspierany tryb.
 
 Kiedy użytkownik wybiera "normalną" grę, silnik po prostu pomija losowość i wybiera pozycję \#518.
 ---
+
 #columns(2)[
   #v(2in)
   === Więcej o projekcie
   #colbreak()
   #image("img/qr.svg", width: 90%)
 ]
+
+
+---
+
+=== Projekt to nie zawsze powodzenie :)
+
+W trakcie tworzenia projektu system miał okazję rozpaść się na wiele interesujących sposobów.
+
+---
+#box(width:80%)[
+  #image("img/dev1.png")]
+ 
+---
+
+#box(width:80%)[
+  #image("img/dev2.png")]
+ 
+---
+
+#box(width:80%)[
+  #image("img/dev3.png")]
+ 
+---
+
+#box(width:80%)[
+  #image("img/dev4.png")]
+ 
+---
+
+#box(width:80%)[
+  #image("img/dev5.png")]
+ 
+---
+
+#box(width:80%)[
+  #image("img/dev6.png")]
+ 
+---
+
+#box(width:80%)[
+  #image("img/dev7.png")]
+ 
+---
+
+#box(width:40%)[
+  #image("img/dev8.png")]
+ 
+---
+
+#box(width:60%)[
+  #image("img/dev9.png")]
+ 
+---
+
+#box(width:80%)[
+  #image("img/dev11.png")]
+ 
+---
+
+#box(width:60%)[
+  #image("img/dev12.png")]
+ 
+---
+
+#box(width:80%)[
+  #image("img/dev13.png")]
+ 
+---
+
+#box(width:70%)[
+  #image("img/dev14.png")]
+ 
+---
+
+#box(width:80%)[
+  #image("img/dev15.png")]
+ 
+---
+
+#box(width:50%)[
+  #image("img/dev16.png")]
+ 
+---
+
+
+#box(width:80%)[
+  #image("img/dev19.png")]
+ 
+---
+
+
+
+
 #title-slide()

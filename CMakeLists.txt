@@ -149,6 +149,7 @@ add_custom_target(run_host DEPENDS compile_system
     "-serial" "chardev:char0"
     "$<$<CONFIG:DEBUG>:-s>"
     "$<$<CONFIG:DEBUG>:-S>"
+    USES_TERMINAL
 )
 add_custom_target(run_client DEPENDS compile_system
     COMMAND "qemu-system-x86_64"
@@ -158,6 +159,7 @@ add_custom_target(run_client DEPENDS compile_system
     "-device" "e1000,netdev=net0,mac=52:54:00:12:34:02"
     "-chardev" "stdio,id=char0,logfile=serial_client.log,signal=off"
     "-serial" "chardev:char0"
+    USES_TERMINAL
 )
 
 add_custom_target(run_both DEPENDS compile_system
@@ -177,6 +179,7 @@ add_custom_target(run_both DEPENDS compile_system
     "-serial" "chardev:char1"
     "$<$<CONFIG:DEBUG>:-s>"
     "$<$<CONFIG:DEBUG>:-S>"
+    USES_TERMINAL
 )
 
 # debug: uruchom z fizycznego dysku USB podłączonego do stanowiska

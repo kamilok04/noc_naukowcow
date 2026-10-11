@@ -1,8 +1,61 @@
-# ChessOS
+# Szachy, co są od zera budowane
 
-Projekt na Noc Naukowców 2026 budowany całkowicie od zera :)
+Projekt realizowany w ramach wykładu _Działający program bez systemu operacyjnego? Zobacz, jak w praktyce wygląda programowanie w UEFI_ prowadzonego w trakcie Nocy Naukowców Politechniki Śląskiej 2026. 
+
+[Link do wykładu](doc/main.pdf)
+
+## Co to?
+Implementacja gry w szachy, która jest:
+- rozruchowa: potrzebny jest tylko dysk USB i komputer z UEFI,
+- graficzna: zawiera kompletne GUI obsługiwane myszą,
+- sieciowa: pozwala na grę w sieci lokalnej,
+- prosta: od kodu źródłowego do maszyny wirtualnej za pomocą jednego skryptu.
+
+<center><img src="doc/img/dev2.png" width="300px"></center>
+<center><img src="doc/img/dev8.png" width="300px"></center>
+<center><img src="doc/img/dev9.png" width="480px"></center>
+<center><img src="doc/img/dev19.png" width="480px"></center>
 
 ## Budowanie
+
+Na ten moment potrzebny będzie system Linux albo środowisko okołolinuxowe (WSL, MSYS2, maszyna wirtualna, ...)
+
+**Wymagane narzędzia**:
+- `nasm`, oczywiście,
+- `cmake`,
+- `mkisofs`.
+
+
+**Kroki budowania:**
+1. Trzeba pobrać kod źródłowy i umieścić go w wybranym przez siebie folderze:
+    ```
+    git clone https://github.com/kamilok04/noc_naukowcow
+    cd noc_naukowcow
+    ```
+
+1. Przygotuj konfigurację projektu CMake:
+    ```
+    cmake -S . -B build
+    ```
+    Zostanie utworzony folder `build` zawierający automatycznie wygenerowane pliki Makefile.
+
+1. Zbuduj projekt:
+
+    Zależnie od potrzeb, można albo zbudować obraz w celu "wypalenia":
+    ```
+    cmake --build build --target compile_system
+    ```
+    lub uruchomić maszynę wirtalną z nowo utworzonym obrazem (jeśli używasz QEMU, przeczytaj instrukcję poniżej!)
+    ```
+    cmake --build build --target run_host
+    ```
+    Jeśli chcesz uruchomić dwie maszyny w celu sprawdzenia gry przez sieć, użyj targetu `run_both`.
+
+Jeśli zmieniasz konfigurację CMake, pamiętaj o zastosowaniu wprowadzonych zmian: `cmake -S . -B build`
+
+
+
+### Emulacja w QEMU: dodatkowe kroki
 
 *Uwaga*: przy wyborze emulacji w QEMU należy zbudować własny obraz UEFI, który zawiera sterowniki dla myszy. Na szczęście wszystkie potrzebne pliki już istnieją.
 Konfiguracja jest rozsądnie łatwa:
